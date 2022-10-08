@@ -134,7 +134,7 @@ err := u.Save(ctx.Background())
 
 Yep, that's it. Saving your work unit is as simple as calling `Save`.
 
-> ℹ️ A context (`context.Context`) is required as an argument to facilitate complex operations such as handling timeouts with underlying databases or APIs. In this example we call `context.Background()` because we don't have an existing context work passing. However, in most real-world applications, there is already a context present which would be passed to `Save`.
+> ℹ️ A context (`context.Context`) is required as an argument to facilitate complex operations such as handling timeouts with underlying databases or APIs. In this example we call `context.Background()` because we don't have an existing context to use. However, in most real-world applications, there is already a context present which would be passed to `Save`.
 
 ## Rollbacks
 
