@@ -2,11 +2,6 @@
 
 This guide is designed to get you up and running as quickly as possible and to serve as a functional example of how to use work units.
 
-* [Setting things up](https://github.com/freerware/work/wiki/Getting-Started#setting-things-up)
-* [Tracking operations](https://github.com/freerware/work/wiki/Getting-Started#tracking-operations)
-* [Save!](https://github.com/freerware/work/wiki/Getting-Started#save)
-* [Rollbacks](https://github.com/freerware/work/wiki/Getting-Started#rollbacks)
-
 ## Setting things up
 
 To kick things off, let's assume we have an entity in our code that we want to save somewhere:
