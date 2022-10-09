@@ -7,12 +7,12 @@ This guide is designed to get you up and running as quickly as possible and to s
 To kick things off, let's assume we have an entity in our code that we want to save somewhere:
 
 ```golang
-struct Starship {
-  ID int
-  Name string
+type Starship struct {
+	ID   int
+	Name string
 }
 
-rc := Starship{ ID: 1, Name: "Razorcrest" }
+rc := Starship{ID: 1, Name: "Razorcrest"}
 ```
 
 The first thing we need to tackle is specifying a couple of options when creating our work unit! Options (`work.UnitOption`) allow you to pass configuration to the work unit prior to creating it. Let's go ahead and create some now:
@@ -58,26 +58,26 @@ As you've noticed, our mapper functions aren't actually storing our entities any
 store := make(map[int]Starship{})
 
 // helper functions.
-func put(entity interface{}) {
-  s, ok := entity.(Starship); ok {
+put := func(entity interface{}) {
+  if s, ok := entity.(Starship); ok {
     store[s.ID] = s
   }
 }
 
-func del(entity enterface{}) {
-  s, ok := entity.(Starship); ok {
+del := func(entity interface{}) {
+  if s, ok := entity.(Starship); ok {
     delete(store, s.ID)
   }
 }
 
-func putMapperFunc(ctx context.Context, mCtx work.MapperContext, entities ...interface{}) (err error) {
+putMapperFunc := func(ctx context.Context, mCtx unit.MapperContext, entities ...interface{}) (err error) {
   for _, e := range entities {
     put(e)
   }
   return
 }
 
-func delMapperFunc(ctx context.Context, mCtx work.MapperContext, entities ...interface{}) (err error) {
+delMapperFunc := func(ctx context.Context, mCtx unit.MapperContext, entities ...interface{}) (err error) {
   for _, e := range entities {
     del(e)
   }
@@ -85,10 +85,10 @@ func delMapperFunc(ctx context.Context, mCtx work.MapperContext, entities ...int
 }
 
 // unit options.
-options := []work.UnitOption {
-  work.UnitInsertFunc(t, putMapperFunc),
-  work.UnitUpdateFunc(t, putMapperFunc),
-  work.UnitDeleteFunc(t, delMapperFunc),
+options := []unit.Option{
+  unit.InsertFunc(t, putMapperFunc),
+  unit.UpdateFunc(t, putMapperFunc),
+  unit.DeleteFunc(t, delMapperFunc),
 }
 
 u := work.NewUnit(options...)
