@@ -8,8 +8,8 @@ To kick things off, let's assume we have an entity in our code that we want to s
 
 ```golang
 type Starship struct {
-	ID   int
-	Name string
+  ID   int
+  Name string
 }
 
 rc := Starship{ID: 1, Name: "Razorcrest"}
