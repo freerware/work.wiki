@@ -2,17 +2,17 @@
 
 A `Data Mapper` is a type responsible for mapping an entity in your codebase to its persisted representation, and interfacing directly with the storage itself. For example, storing an entity in an SQL database, these are your types responsible for taking in the entity and issuing SQL statements directly, via an ORM, by invoking stored procedures, etc.
 
-In the context of this project, a data mapper is any type satisfying the `work.DataMapper` (`unit.DataMapper`) interface. Each data mapper is responsible for mapping entities of a single type, which can be dynamically evaluated using the `work.TypeNameOf` function.
+In the context of this project, a data mapper is any type satisfying the `work.UnitDataMapper` (`unit.DataMapper`) interface. Each data mapper is responsible for mapping entities of a single type, which can be dynamically evaluated using the `work.TypeNameOf` function.
 
 ## Objects vs. functions
 
 ### Objects
 
-The `work.DataMapper` interface assumes that your data mapper use cases include insertion, modification, and deletion. In circumstances where your codebase does have all of these use cases for a single entity type, it's recommended you create data mapper types that satisfy this interface and use the `work.UnitDataMappers` option, like so:
+The `work.UnitDataMapper` interface assumes that your data mapper use cases include insertion, modification, and deletion. In circumstances where your codebase does have all of these use cases for a single entity type, it's recommended you create data mapper types that satisfy this interface and use the `work.UnitDataMappers` option, like so:
 
 ```golang
 // construct a map of data mappers keyed by entity type name.
-mappers := make(map[work.TypeName]work.DataMapper)
+mappers := make(map[work.TypeName]work.UnitDataMapper)
 mappers[work.TypeNameOf(Starship{})] = &StarshipMapper{}
 
 // unit options.
@@ -27,20 +27,20 @@ The previous approach works well if your code fits these assumptions, but often 
 
 This is where data mapper functions come into play.
 
-Instead of creating a type that satisfies the `work.DataMapper` (`unit.DataMapper` interface), you can pass separate functions that perform the insert, update, and delete data mapping behaviors. For example, here is a slightly modified snippet in the [Getting Started](https://github.com/freerware/work/wiki/Getting-Started) page that does exactly this:
+Instead of creating a type that satisfies the `work.UnitDataMapper` (`unit.DataMapper` interface), you can pass separate functions that perform the insert, update, and delete data mapping behaviors. For example, here is a slightly modified snippet in the [Getting Started](https://github.com/freerware/work/wiki/Getting-Started) page that does exactly this:
 
 ```golang
 rc := Starship{ ID: 1, Name: "Razorcrest" }
 t := work.TypeNameOf(rc)
 
 options := []work.UnitOption {
-  work.UnitInsertFunc(t, func(ctx context.Context, mCtx work.MapperContext, entities ...interface{}) error {
+  work.UnitInsertFunc(t, func(ctx context.Context, mCtx work.UnitMapperContext, entities ...interface{}) error {
     // ... insert logic goes here ...
   }),
-  work.UnitUpdateFunc(t, func(ctx context.Context, mCtx work.MapperContext, entities ...interface{}) error {
+  work.UnitUpdateFunc(t, func(ctx context.Context, mCtx work.UnitMapperContext, entities ...interface{}) error {
     // ... update logic goes here ...
   }),
-  work.UnitDeleteFunc(t, func(ctx context.Context, mCtx work.MapperContext, entities ...interface{}) error {
+  work.UnitDeleteFunc(t, func(ctx context.Context, mCtx work.UnitMapperContext, entities ...interface{}) error {
     // ... delete logic goes here ...
   }),
 }
