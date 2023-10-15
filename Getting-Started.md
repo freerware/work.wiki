@@ -105,9 +105,9 @@ So we have our work unit, but what's next?
 Essentially the work unit manages all of the operations you make to entities that you wish to store. For example, assume we have somewhere in our application that changes the name of the starship:
 
 ```golang
-func changeName(u work.Unit, s Starship, newName string) error {
+func changeName(ctx context.Context, u work.Unit, s Starship, newName string) error {
   s.Name = newName
-  return u.Alter(s)
+  return u.Alter(ctx, s)
 }
 ```
 
@@ -124,7 +124,8 @@ Now the fun part! After we have done all of the hard work of figuring out what e
 This couldn't get simpler... wait for it ... 🥁 
 
 ```golang
-err := u.Save(ctx.Background())
+ctx := ctx.Background()
+err := u.Save(ctx)
 ```
 
 Yep, that's it. Saving your work unit is as simple as calling `Save`.
@@ -140,7 +141,8 @@ Either way, we've got you covered. Work units automatically take care of rolling
 What does "giving up" look like? Essentially `Save` will return a non-nil value for the `error` it returns:
 
 ```golang
-if err := u.Save(ctx.Background()); err != nil {
+ctx := ctx.Background()
+if err := u.Save(ctx); err != nil {
   // handle the error here!
 }
 ```
